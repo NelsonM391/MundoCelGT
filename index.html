@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MundoCelGT - Tienda de Celulares</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff0000;
+            --secondary: #cc0000;
+            --accent: #666666;
+            --light: #2a2a2a;
+            --dark: #1a1a1a;
+            --text: #f5f5f5;
+            --text-secondary: #cccccc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #2d2d2d 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(35, 35, 35, 0.95);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #444;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+        .mundocel {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid red;
+        margin-right: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff0000, #cccccc, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .logo-sub {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hamburger menu (oculto por defecto) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text);
+            border-radius: 5px;
+            transition: all 0.3s linear;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('f1.png') no-repeat center center/cover;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+        
+        /* Featured Section */
+        .featured {
+            padding: 80px 0;
+            text-align: center;
+            background: rgba(35, 35, 35, 0.7);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .highlight-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .highlight-card {
+            background: linear-gradient(145deg, #2a2a2a, #252525);
+            border-radius: 12px;
+            padding: 30px 20px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #444;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(255, 0, 0, 0.2);
+        }
+        
+        .highlight-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .highlight-card h3 {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .highlight-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background: rgba(35, 35, 35, 0.9);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #2a2a2a, #252525);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #444;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(255, 0, 0, 0.2);
+        }
+        
+        .product-img {
+            height: 200px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+        }
+        
+        .product-img img {
+            max-width: 80%;
+            max-height: 180px;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(255, 0, 0, 0.3));
+            z-index: 1;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .product-info p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(255, 0, 0, 0.3);
+        }
+        
+        .device-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: rgba(35, 35, 35, 0.7);
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid #444;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: rgba(35, 35, 35, 0.9);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(145deg, #2a2a2a, #252525);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid #444;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .contact-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+            border-top: 1px solid #444;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+        
+        /* Responsive Design - Mejoras significativas */
+        @media (max-width: 992px) {
+            .hero {
+                padding: 100px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                text-align: left;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                flex-direction: column;
+                background-color: rgba(35, 35, 35, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+                padding: 20px 0;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .highlight-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-card {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-main {
+                font-size: 1.5rem;
+            }
+            
+            .logo-sub {
+                font-size: 0.7rem;
+            }
+            
+            .mundocel {
+                width: 50px;
+                height: 50px;
+                margin-right: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .product-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .price {
+                font-size: 1.3rem;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .logo-main {
+                font-size: 1.3rem;
+            }
+            
+            .logo-sub {
+                font-size: 0.65rem;
+            }
+            
+            /* Aseguramos que el texto del logo siempre sea visible */
+            .logo-text {
+                display: flex !important;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .highlight-card i {
+                font-size: 2rem;
+            }
+            
+            .highlight-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .highlight-card p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="https://i.imgur.com/nL5tE6b.jpeg" width="40" height="40" class="mundocel">
+                <div class="logo-text">
+                    <div class="logo-main">MundoCelGT</div>
+                    <div class="logo-sub">PRESTIGIO EN TUS MANOS</div>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="https://catalogomundocelgt.netlify.app/">Catálogo</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Los mejores celulares con garantía y calidad</h1>
+            <p>Encuentra el dispositivo perfecto para ti al mejor precio del mercado. Trabajamos con honestidad, calidad y garantía.</p>
+            <a href="https://catalogomundocelgt.netlify.app/" class="btn">Ver catálogo</a>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Destacados</h2>
+            <div class="highlight-cards">
+                <div class="highlight-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Giveaway Alert</h3>
+                    <p>Participa en nuestros sorteos y gana increíbles premios. Mantente atento a nuestras redes sociales.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>San Valentín</h3>
+                    <p>Celebra San Valentín con un regalo inolvidable. Descuentos especiales en dispositivos seleccionados.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantía</h3>
+                    <p>Todos nuestros productos incluyen garantía. Tu satisfacción es nuestra prioridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="catalogo">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://i.imgur.com/TOpbLiU.png" alt="Smartphone">
+                    </div>
+                    <div class="product-info">
+                        <h3>iPhone 16 Pro Max</h3>
+                        <p>El último smartphone de Apple con todas las características premium.</p>
+                        <div class="price">Q9,499</div>
+                        <span class="device-badge">Nuevo</span>
+                        <a href="https://catalogomundocelgt.netlify.app/" class="btn">Más Información</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://i.imgur.com/2sdOzH7.png" alt="Smartphone">
+                    </div>
+                    <div class="product-info">
+                        <h3>Samsung Galaxy S25 Ultra</h3>
+                        <p>Potente Android con cámara profesional y pantalla Dynamic AMOLED 4k.</p>
+                        <div class="price">Q6,399</div>
+                        <span class="device-badge">Oferta</span>
+                        <a href="https://catalogomundocelgt.netlify.app/" class="btn">Más Información</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://i.imgur.com/8L4DqUd.png" alt="Smartphone">
+                    </div>
+                    <div class="product-info">
+                        <h3>Iphone 15 Pro Max</h3>
+                        <p>Excelente relación calidad-precio con batería de larga duración.</p>
+                        <div class="price">Q7,699</div>
+                        <span class="device-badge">Popular</span>
+                        <a href="https://catalogomundocelgt.netlify.app/" class="btn">Más Información</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://i.imgur.com/P4Pnf2o.png" alt="Smartphone">
+                    </div>
+                    <div class="product-info">
+                        <h3>Ipad Air 11´M2</h3>
+                        <p>Experiencia IOS pura con la mejor tecnología actual.</p>
+                        <div class="price">Q4,499</div>
+                        <span class="device-badge">Premium</span>
+                        <a href="https://catalogomundocelgt.netlify.app/" class="btn">Más Información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>MundoCelGT</h2>
+                    <p>Somos una tienda especializada en la venta de celulares de todas las gamas. Trabajamos con honestidad, calidad y garantía para brindarte la mejor experiencia de compra.</p>
+                    <p>Nuestra misión es proporcionar productos tecnológicos de alta calidad a precios accesibles, acompañados de un servicio al cliente excepcional.</p>
+                    <p>Visítanos en nuestra tienda física ubicada en la 4ta Avenida & 2da. Calle 1-80 Zona 2 Chimaltenango (esquina de Ecosaba) o contáctanos a través de nuestros canales digitales.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Tienda de celulares">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Dirección</h3>
+                    <p>4TA AVENIDA & 2DA. CALLE 1-80 ZONA 2 CHIMALTENANGO (ESQUINA DE ECOSABA)</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Teléfono</h3>
+                    <p>3676 5969</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>MundoCelgt@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Horario</h3>
+                    <p>Abierto ahora</p>
+                    <p>Lunes a Sábado: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MundoCelGT</h3>
+                    <p>Tu tienda de confianza para comprar celulares con garantía y calidad.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=100092494155547"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/mundo_celgt?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@mundocelgt?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <p><a href="#inicio">Inicio</a></p>
+                    <p><a href="https://catalogomundocelgt.netlify.app/">Catálogo</a></p>
+                    <p><a href="#nosotros">Sobre Nosotros</a></p>
+                    <p><a href="#contacto">Contacto</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 4TA AVENIDA & 2DA. CALLE 1-80 ZONA 2 CHIMALTENANGO</p>
+                    <p><i class="fas fa-phone"></i> 3676 5969</p>
+                    <p><i class="fas fa-envelope"></i> MundoCelgt@gmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MundoCelGT - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el menú hamburguesa
+        const hamburger = document.getElementById("hamburger");
+        const navMenu = document.getElementById("nav-menu");
+        
+        hamburger.addEventListener("click", () => {
+            navMenu.classList.toggle("active");
+            hamburger.classList.toggle("active");
+        });
+        
+        // Cerrar el menú al hacer clic en un enlace
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+            // Bloquear clic derecho
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      alert("⚠️ Acción bloqueada: No puedes usar clic derecho en esta página.");
+    });
+
+    // Bloquear teclas para inspeccionar
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "F12") {
+        e.preventDefault();
+        alert("⚠️ Acción bloqueada: Inspección deshabilitada.");
+      }
+      if (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        alert("⚠️ Acción bloqueada: Inspección deshabilitada.");
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+        alert("⚠️ Acción bloqueada: Ver código deshabilitado.");
+      }
+    });
+    </script>
+</body>
+</html>
